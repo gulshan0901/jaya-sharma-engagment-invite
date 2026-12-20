@@ -147,7 +147,7 @@ export default function Home() {
     setDeparted(null);
     currentRef.current = target;
     setCurrent(target);
-    if (target > 0) setEnvelopeOpened(true);
+    setEnvelopeOpened(target > 0);
 
     const shade = cardShadeRef.current;
     if (shade) {
@@ -180,7 +180,7 @@ export default function Home() {
       setEnvelopeOpened(true);
       transitioningRef.current = true;
       playChime();
-      const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 2600;
+      const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 3200;
       window.setTimeout(() => {
         transitioningRef.current = false;
         navigateTo(1);
@@ -469,25 +469,52 @@ export default function Home() {
         ↺
       </button>
 
-      <section className={slideClassName(0)} aria-hidden={current !== 0} inert={current !== 0}>
-        <div className="eyebrow">A little story written in the stars</div>
+      <section
+        className={`${slideClassName(0)} cover-slide${envelopeOpened ? " opening" : ""}`}
+        aria-hidden={current !== 0}
+        inert={current !== 0}
+      >
+        <div className="cover-atmosphere" aria-hidden="true">
+          {Array.from({ length: 7 }, (_, index) => <span className="petal" key={`petal-${index}`} />)}
+          <span className="cover-star" />
+          <span className="cover-star" />
+        </div>
+        <div className="eyebrow cover-eyebrow">A little story written in the stars</div>
         <div className={`envelope${envelopeOpened ? " open" : ""}`}>
           <div className="env-back" />
-          <div className="env-card"><div className="env-photo" /></div>
+          <div className="env-card">
+            <div className="env-photo" role="img" aria-label="Rohit and Jaya together" />
+            <div className="env-card-copy">
+              <span className="env-card-kicker">A promise written in the stars</span>
+              <span className="env-card-names">Rohit <i>&amp;</i> Jaya</span>
+              <span className="env-card-date">17 January 2027</span>
+            </div>
+          </div>
           <div className="env-front" />
           <div className="env-flap" />
           <div className="seal">R &amp; J</div>
         </div>
-        <h2 className="gold">Two paths.<br />One destiny.</h2>
+        <h2 className="gold cover-title">Two paths.<br />One destiny.</h2>
         <div className="divider" />
         <p className="subtitle">
           {envelopeOpened ? (
             <>The seal is broken<br />your story is unfolding.</>
           ) : (
-            <>Tap to break the seal<br />and discover our next chapter.</>
+            <>A keepsake, sealed just for you.</>
           )}
         </p>
-        <div className="tap">{envelopeOpened ? "Opening your invitation" : "Tap to open"}</div>
+        <button
+          className="open-invitation"
+          type="button"
+          onClick={advance}
+          disabled={envelopeOpened}
+        >
+          {envelopeOpened ? "Opening your invitation..." : "Tap to Open Invitation"}
+          {!envelopeOpened && <span aria-hidden="true">✦</span>}
+        </button>
+        <p className="sr-only" aria-live="polite">
+          {envelopeOpened ? "Opening your invitation. The seal is breaking." : ""}
+        </p>
       </section>
 
       <section className={slideClassName(1)} aria-hidden={current !== 1} inert={current !== 1}>
