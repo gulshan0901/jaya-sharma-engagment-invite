@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vihaan &amp; Ishita — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sage: #ced8c8;
+      --sage-light: #e0e7db;
+      --sage-deep: #96a88f;
+      --sage-btn: #7d9276;
+      --blush: #f7e6e4;
+      --blush-soft: #fbf0ee;
+      --blush-deep: #e8c7c4;
+      --ivory: #fdfaf3;
+      --muted-rose: #c79c9d;
+      --gold: #c9a66b;
+      --gold-light: #e8cfa0;
+      --gold-dark: #9c793e;
+      --ink: #472d32;
+      --ink-muted: #76585c;
+      --saffron: #d97e1e;
+      --turmeric: #e2b425;
+      --emerald: #2c6b4f;
+      --plum: #692c4d;
+      --crimson: #9e2430;
+      --champagne: #ead8b8;
+      --shadow-soft: 0 14px 36px rgba(71, 45, 50, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: #e9d9d7;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--ink);
+      background: var(--blush);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--blush);
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 60px rgba(71, 45, 50, 0.14);
+      overflow-x: clip;
+    }
+
+    .devanagari { font-family: 'Noto Serif Devanagari', serif; }
+    .script { font-family: 'Great Vibes', cursive; }
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--gold-dark);
+      outline-offset: 2px;
+    }
+
+    /* Consistent Decorative Motif: Pink flower between two gold rules */
+    .floral-motif {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px auto;
+      width: 100%;
+      max-width: 210px;
+    }
+    .floral-motif::before,
+    .floral-motif::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* Tactile paper grain */
+    .paper {
+      background-image:
+        radial-gradient(rgba(156, 121, 62, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(71, 45, 50, 0.025) 1px, transparent 0);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+    }
+
+    /* =========================
+       01. EMBOSSED SAGE GATEFOLD COVER + 02. COURTYARD STAGE
+    ========================== */
+    .stage-hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #faeae8 0%, #f3dfdd 62%, #ebd3d1 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Pink Theater Curtains Layer */
+    .curtains-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .curtain-swag-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 51%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #ebcfd0 0px,
+          #f5e0e0 14px,
+          #dfbec0 28px,
+          #f3dada 42px
+        );
+      box-shadow: inset 0 0 36px rgba(138, 86, 92, 0.25);
+      transition: transform 1.25s cubic-bezier(0.26, 0.85, 0.3, 1);
+      z-index: 7;
+    }
+
+    .curtain-panel.left { left: 0; transform-origin: left top; }
+    .curtain-panel.right { right: 0; transform-origin: right top; }
+
+    .stage-hero.curtains-open .curtain-panel.left {
+      transform: translateX(-82%);
+    }
+    .stage-hero.curtains-open .curtain-panel.right {
+      transform: translateX(82%);
+    }
+
+    /* Two-panel Embossed Sage Gatefold Cover */
+    .gatefold-cover {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      z-index: 40;
+      display: flex;
+      pointer-events: auto;
+      transition: opacity 0.6s ease 1.1s, visibility 0.6s ease 1.1s;
+    }
+
+    .gatefold-cover.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-panel {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      background-color: var(--sage);
+      background-image:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,0.45), transparent 52%),
+        linear-gradient(180deg, #d7e0d2 0%, var(--sage) 55%, #bfcbad 100%);
+      overflow: hidden;
+      transition: transform 1.05s cubic-bezier(0.32, 0.75, 0.28, 1);
+      box-shadow: inset 0 0 28px rgba(78, 96, 72, 0.16);
+    }
+
+    .gate-panel.left {
+      border-right: 1.5px solid var(--gold);
+    }
+    .gate-panel.right {
+      border-left: 1.5px solid var(--gold);
+    }
+
+    .gatefold-cover.open .gate-panel.left {
+      transform: translateX(-102%);
+    }
+    .gatefold-cover.open .gate-panel.right {
+      transform: translateX(102%);
+    }
+
+    .gate-emboss-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    /* Split-able Scalloped Pink Paper Medallion */
+    .medallion-half {
+      position: absolute;
+      top: 50%;
+      width: 68px;
+      height: 136px;
+      transform: translateY(-50%);
+      overflow: hidden;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .medallion-half.left { right: 0; }
+    .medallion-half.right { left: 0; }
+
+    .medallion-circle {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff6f5 0%, #f5dedd 65%, #e6c6c6 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(71, 45, 50, 0.2), inset 0 0 0 5px #f7e6e4, inset 0 0 0 6.5px var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--ink);
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .medallion-half.left .medallion-circle { transform: translateX(0); }
+    .medallion-half.right .medallion-circle { transform: translateX(-68px); }
+
+    .cover-tap-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      z-index: 45;
+    }
+
+    /* 02. Names in Courtyard */
+    .courtyard-names-wrap {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      padding: 112px 24px 12px;
+      width: 100%;
+    }
+
+    .seq-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .seq-item.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-invocation {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 62px;
+      line-height: 1.02;
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    .hero-amp {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 28px;
+      color: var(--gold-dark);
+      display: block;
+      margin: 2px 0;
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .courtyard-art {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .fountain-stream {
+      animation: waterPulse 1.8s ease-in-out infinite alternate;
+      transform-origin: center bottom;
+    }
+
+    @keyframes waterPulse {
+      0% { opacity: 0.55; transform: scaleY(0.95); }
+      100% { opacity: 0.95; transform: scaleY(1.06); }
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: rgba(253, 250, 243, 0.82);
+      padding: 4px 12px;
+      border-radius: 99px;
+      border: 1px solid rgba(201, 166, 107, 0.5);
+    }
+
+    /* =========================
+       03. FORMAL FAMILY INVITATION PLAQUE
+    ========================== */
+    .section-block {
+      padding: 36px 18px;
+      position: relative;
+      text-align: center;
+    }
+
+    .plaque-hangings {
+      width: 180px;
+      height: 30px;
+      margin: 0 auto -6px;
+      display: block;
+    }
+
+    .family-plaque {
+      background: var(--ivory);
+      border: 1.5px solid var(--gold);
+      border-radius: 170px 170px 16px 16px;
+      padding: 58px 22px 40px;
+      box-shadow: var(--shadow-soft), inset 0 0 0 6px var(--ivory), inset 0 0 0 7px rgba(201, 166, 107, 0.45);
+      position: relative;
+    }
+
+    .plaque-quote {
+      font-size: 15.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .plaque-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 48px;
+      line-height: 1.08;
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    .plaque-parents {
+      font-size: 15.5px;
+      color: var(--ink);
+      line-height: 1.45;
+      max-width: 260px;
+      margin: 4px auto 12px;
+      font-weight: 500;
+    }
+
+    /* =========================
+       04. SCRATCH TO REVEAL — SAGE HEART
+    ========================== */
+    .heart-wrap {
+      position: relative;
+      width: 274px;
+      height: 250px;
+      margin: 14px auto 12px;
+    }
+
+    .heart-keepsake {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 26px 34px;
+      text-align: center;
+      background: linear-gradient(180deg, #fffaf6 0%, #f7e8e6 100%);
+      clip-path: path('M137,238 C137,238 18,164 18,84 C18,35 58,12 96,12 C116,12 130,24 137,37 C144,24 158,12 178,12 C216,12 256,35 256,84 C256,164 137,238 137,238 Z');
+    }
+
+    .keepsake-month {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+    .keepsake-day-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      line-height: 1;
+      color: var(--ink);
+      font-weight: 600;
+      margin: 2px 0;
+    }
+    .keepsake-weekday {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .keepsake-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    #sageHeartCanvas {
+      position: absolute;
+      inset: 0;
+      width: 274px;
+      height: 250px;
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 0.6s ease;
+    }
+    #sageHeartCanvas.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .countdown-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 320px;
+      margin: 18px auto;
+    }
+
+    .cd-cell {
+      background: var(--ivory);
+      border: 1px solid rgba(201, 166, 107, 0.5);
+      border-radius: 10px;
+      padding: 8px 4px;
+    }
+    .cd-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+    }
+    .cd-lbl {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .btn-sage {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--sage-btn);
+      color: #ffffff;
+      border: 1px solid #63785c;
+      border-radius: 999px;
+      padding: 11px 24px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(99, 120, 92, 0.25);
+    }
+
+    .btn-outline-plum {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    /* =========================
+       05. VERTICAL SERIES OF ARCH CARDS
+    ========================== */
+    .ceremony-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      margin-top: 18px;
+    }
+
+    .arch-card {
+      background: linear-gradient(180deg, #fffaf8 0%, #f9efec 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 150px 150px 16px 16px;
+      padding: 28px 20px 24px;
+      box-shadow: var(--shadow-soft), inset 0 0 0 5px #fffaf8, inset 0 0 0 6px rgba(201, 166, 107, 0.42);
+      position: relative;
+      text-align: center;
+    }
+
+    .arch-card.luminous {
+      background: linear-gradient(180deg, #fffdf7 0%, #f5ecdc 100%);
+      box-shadow: 0 16px 42px rgba(156, 121, 62, 0.18), inset 0 0 0 5px #fffdf7, inset 0 0 0 6.5px var(--gold);
+    }
+
+    .ceremony-art {
+      width: 170px;
+      height: 112px;
+      margin: 0 auto 8px;
+      display: block;
+    }
+
+    .ceremony-script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 40px;
+      line-height: 1.08;
+      color: var(--ink);
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .c-date {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .c-time {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--crimson);
+    }
+    .c-venue {
+      font-size: 15.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin: 4px 0 10px;
+    }
+    .c-dress {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(201, 166, 107, 0.42);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .c-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    /* =========================
+       06. GALLERY — GOLD FRAME
+    ========================== */
+    .gallery-frame-outer {
+      background: linear-gradient(135deg, #e5c992 0%, #b58d4b 50%, #e1c38a 100%);
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      max-width: 340px;
+      margin: 14px auto 10px;
+    }
+
+    .gallery-viewport {
+      background: var(--ivory);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4 / 3;
+    }
+
+    .gallery-slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-slide.active { display: flex; }
+
+    .gallery-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: rgba(253, 250, 243, 0.9);
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-arrow.prev { left: -12px; }
+    .gallery-arrow.next { right: -12px; }
+
+    .gallery-caption {
+      font-size: 14.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .thumb-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 28px 28px 6px 6px;
+      border: 1.5px solid rgba(201, 166, 107, 0.5);
+      background: var(--ivory);
+      padding: 3px;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: all 0.25s ease;
+    }
+    .thumb-btn.active {
+      border-color: var(--ink);
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    /* =========================
+       07. LOCATION — PULL-DOWN SCROLL
+    ========================== */
+    .scroll-box {
+      max-width: 332px;
+      margin: 14px auto 0;
+      user-select: none;
+    }
+
+    .gold-roller {
+      height: 20px;
+      width: 100%;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #ecd3a2 0%, #c09956 50%, #8c692e 100%);
+      box-shadow: 0 4px 10px rgba(71, 45, 50, 0.22);
+      position: relative;
+      z-index: 3;
+    }
+    .gold-roller::before,
+    .gold-roller::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      width: 14px;
+      height: 26px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #f3dfb6, #9d7737);
+    }
+    .gold-roller::before { left: -5px; }
+    .gold-roller::after { right: -5px; }
+
+    .parchment-body {
+      width: 92%;
+      margin: -2px auto;
+      background: var(--ivory);
+      border-left: 1.5px solid var(--gold);
+      border-right: 1.5px solid var(--gold);
+      height: 0;
+      overflow: hidden;
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .parchment-body.open {
+      height: 356px;
+    }
+    .parchment-inner {
+      padding: 16px 14px 18px;
+    }
+
+    .dusty-tassel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: none;
+      border: none;
+      margin: -2px auto 0;
+      cursor: grab;
+      touch-action: none;
+      padding: 0 24px 8px;
+    }
+    .tassel-line { width: 3px; height: 20px; background: #b5848a; }
+    .tassel-knot { width: 11px; height: 11px; border-radius: 50%; background: var(--gold); }
+    .tassel-fringe {
+      width: 24px;
+      height: 34px;
+      background: repeating-linear-gradient(90deg, #b5848a 0px, #b5848a 3px, #c99ca1 3px, #c99ca1 5px);
+      clip-path: polygon(28% 0%, 72% 0%, 100% 100%, 0% 100%);
+    }
+
+    /* =========================
+       08. RSVP & THANK-YOU COURTYARD
+    ========================== */
+    .rsvp-panel {
+      background: var(--ivory);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 26px 20px;
+      box-shadow: var(--shadow-soft);
+      max-width: 340px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--blush-deep);
+      background: var(--blush-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15.5px;
+    }
+
+    .thankyou-section {
+      padding: 40px 0 0;
+      text-align: center;
+      background: linear-gradient(180deg, var(--blush) 0%, #f1dcd9 100%);
+    }
+
+    /* Floating Music Button */
+    .music-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--sage-btn);
+      color: #ffffff;
+      border: 1.5px solid var(--gold-light);
+      box-shadow: 0 8px 20px rgba(71, 45, 50, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 90;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Wedding Song Audio Slot (attach supplied MP3 source or data URI below) -->
+    <audio id="bgMusic" loop preload="none">
+      <!-- Replace with <source src="data:audio/mp3;base64,..." type="audio/mpeg" /> -->
+    </audio>
+
+    <!-- 01. EMBOSSED SAGE GATEFOLD COVER -->
+    <div class="gatefold-cover" id="gatefoldCover" aria-label="Wedding Invitation Cover">
+      <div class="gate-panel left">
+        <svg class="gate-emboss-svg" viewBox="0 0 200 720" fill="none" aria-hidden="true">
+          <path d="M198 40 Q100 10 20 80 Q80 160 18 260 Q95 360 22 460 Q95 560 24 680" stroke="#f2f6ee" stroke-width="2" />
+          <path d="M198 44 Q100 14 20 84 Q80 164 18 264 Q95 364 22 464 Q95 564 24 684" stroke="#8a9f82" stroke-width="1" />
+          <ellipse cx="64" cy="110" rx="18" ry="8" transform="rotate(-30 64 110)" fill="#e8efe3" fill-opacity="0.6" />
+          <ellipse cx="68" cy="310" rx="22" ry="9" transform="rotate(24 68 310)" fill="#e8efe3" fill-opacity="0.6" />
+          <ellipse cx="62" cy="520" rx="20" ry="8" transform="rotate(-20 62 520)" fill="#e8efe3" fill-opacity="0.6" />
+        </svg>
+        <div class="medallion-half left">
+          <div class="medallion-circle">Tap to<br />open</div>
+        </div>
+      </div>
+      <div class="gate-panel right">
+        <svg class="gate-emboss-svg" viewBox="0 0 200 720" fill="none" aria-hidden="true">
+          <path d="M2 40 Q100 10 180 80 Q120 160 182 260 Q105 360 178 460 Q105 560 176 680" stroke="#f2f6ee" stroke-width="2" />
+          <path d="M2 44 Q100 14 180 84 Q120 164 182 264 Q105 364 178 464 Q105 564 176 684" stroke="#8a9f82" stroke-width="1" />
+          <ellipse cx="136" cy="110" rx="18" ry="8" transform="rotate(30 136 110)" fill="#e8efe3" fill-opacity="0.6" />
+          <ellipse cx="132" cy="310" rx="22" ry="9" transform="rotate(-24 132 310)" fill="#e8efe3" fill-opacity="0.6" />
+          <ellipse cx="138" cy="520" rx="20" ry="8" transform="rotate(20 138 520)" fill="#e8efe3" fill-opacity="0.6" />
+        </svg>
+        <div class="medallion-half right">
+          <div class="medallion-circle">Tap to<br />open</div>
+        </div>
+      </div>
+      <button class="cover-tap-overlay" id="openCoverBtn" type="button" aria-label="Tap to open the wedding invitation"></button>
+    </div>
+
+    <!-- 02. THE NAMES — BLUSH GARDEN COURTYARD -->
+    <section class="stage-hero" id="stageHero" aria-label="Vihaan and Ishita Wedding Invitation">
+      <div class="curtains-wrap" aria-hidden="true">
+        <div class="curtain-panel left"></div>
+        <div class="curtain-panel right"></div>
+        <!-- Top Draped Pink Swags -->
+        <svg class="curtain-swag-top" viewBox="0 0 480 86" fill="none">
+          <path d="M0 0 H480 V28 Q360 88 240 28 Q120 88 0 28 Z" fill="#e9c8c9" stroke="#c9a66b" stroke-width="1.2" />
+          <path d="M0 0 H480 V18 Q360 68 240 18 Q120 68 0 18 Z" fill="#f3dada" />
+        </svg>
+      </div>
+
+      <div class="courtyard-names-wrap">
+        <div class="hero-invocation devanagari seq-item" data-seq="1">॥ श्री गणेशाय नमः ॥</div>
+        <div class="hero-name seq-item" data-seq="2">Vihaan</div>
+        <span class="hero-amp seq-item" data-seq="3">&amp;</span>
+        <div class="hero-name seq-item" data-seq="4">Ishita</div>
+        <div class="hero-subtitle seq-item" data-seq="5">Wedding Invitation</div>
+      </div>
+
+      <!-- Symmetrical Blush Garden Courtyard with Tiered Fountain -->
+      <svg class="courtyard-art" viewBox="0 0 480 210" fill="none" aria-hidden="true">
+        <!-- Stone balustrade -->
+        <rect x="0" y="138" width="480" height="72" fill="#e6d1ce" />
+        <rect x="0" y="128" width="480" height="12" fill="#f5e7e4" stroke="#c9a66b" stroke-width="0.8" />
+        <!-- Slender topiaries -->
+        <rect x="44" y="90" width="8" height="44" fill="#8b7369" />
+        <ellipse cx="48" cy="70" rx="22" ry="34" fill="#9eb095" />
+        <rect x="428" y="90" width="8" height="44" fill="#8b7369" />
+        <ellipse cx="432" cy="70" rx="22" ry="34" fill="#9eb095" />
+        <!-- Flower urns -->
+        <path d="M112 138 L104 114 H136 L128 138 Z" fill="#d9c2bc" stroke="#b0918b" />
+        <circle cx="120" cy="108" r="14" fill="#ebb9bf" /><circle cx="110" cy="112" r="9" fill="#f6d6d9" />
+        <path d="M352 138 L344 114 H376 L368 138 Z" fill="#d9c2bc" stroke="#b0918b" />
+        <circle cx="360" cy="108" r="14" fill="#ebb9bf" /><circle cx="370" cy="112" r="9" fill="#f6d6d9" />
+        <!-- Tiered Fountain -->
+        <ellipse cx="240" cy="170" rx="92" ry="18" fill="#f7eee9" stroke="#c9a66b" stroke-width="1.2" />
+        <ellipse cx="240" cy="168" rx="80" ry="12" fill="#b4d2d6" />
+        <rect x="232" y="114" width="16" height="54" fill="#eadad4" />
+        <ellipse cx="240" cy="126" rx="42" ry="9" fill="#f7eee9" stroke="#c9a66b" stroke-width="1" />
+        <ellipse cx="240" cy="100" rx="24" ry="6" fill="#f7eee9" stroke="#c9a66b" stroke-width="1" />
+        <!-- Soft Water Movement -->
+        <g class="fountain-stream">
+          <path d="M240 98 Q218 76 206 126 M240 98 Q262 76 274 126" stroke="#dff0f2" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M204 126 Q188 142 184 166 M276 126 Q292 142 296 166" stroke="#dff0f2" stroke-width="2" stroke-linecap="round" />
+        </g>
+      </svg>
+
+      <div class="scroll-cue">Scroll down &darr;</div>
+    </section>
+
+    <main>
+      <!-- 03. THE FORMAL FAMILY INVITATION -->
+      <section class="section-block" aria-label="Formal Family Invitation">
+        <svg class="plaque-hangings" viewBox="0 0 180 30" fill="none" aria-hidden="true">
+          <path d="M40 0 V18 M90 0 V24 M140 0 V18" stroke="#c9a66b" stroke-width="1.2" />
+          <circle cx="40" cy="20" r="3.5" fill="#e8cfa0" stroke="#c9a66b" />
+          <circle cx="90" cy="26" r="4" fill="#e8cfa0" stroke="#c9a66b" />
+          <circle cx="140" cy="20" r="3.5" fill="#e8cfa0" stroke="#c9a66b" />
+        </svg>
+
+        <div class="family-plaque paper">
+          <div class="floral-motif" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#e8b4bc"/><circle cx="10" cy="10" r="3" fill="#c9a66b"/></svg>
+          </div>
+          <p class="plaque-quote">“With the blessings of their families”</p>
+
+          <div class="plaque-name">Vihaan</div>
+          <p class="plaque-parents">Son of Mr. Sanjay Agarwal &amp; Mrs. Rekha Agarwal</p>
+
+          <span class="hero-amp" style="font-size: 24px;">&amp;</span>
+
+          <div class="plaque-name">Ishita</div>
+          <p class="plaque-parents">Daughter of Mr. Mahendra Singh Rathore &amp; Mrs. Kavita Rathore</p>
+
+          <p class="plaque-quote" style="margin: 16px auto 0; max-width: 260px;">
+            “Request the pleasure of your company at their wedding.”
+          </p>
+        </div>
+      </section>
+
+      <!-- 04. SCRATCH TO REVEAL — SAGE HEART -->
+      <section class="section-block" aria-label="Save the Date">
+        <h2 class="script" style="font-size: 46px; color: var(--ink); font-weight: 400;">Scratch to Reveal</h2>
+        <div class="floral-motif" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#e8b4bc"/><circle cx="10" cy="10" r="3" fill="#c9a66b"/></svg>
+        </div>
+
+        <div class="heart-wrap">
+          <div class="heart-keepsake">
+            <div class="keepsake-month">February 2027</div>
+            <div class="keepsake-day-num">20</div>
+            <div class="keepsake-weekday">Saturday</div>
+            <div class="keepsake-meta">Save the Date</div>
+            <div class="keepsake-meta" style="color: var(--crimson); font-weight: 600;">Pheras at 9:15 pm</div>
+            <div class="keepsake-meta">Lakshmi Vilas Bagh, Udaipur</div>
+          </div>
+          <canvas id="sageHeartCanvas" width="274" height="250" aria-label="Sage glitter heart scratch card"></canvas>
+        </div>
+
+        <button class="text-link-btn" id="tapRevealDateBtn" type="button">Tap to reveal</button>
+
+        <div class="countdown-row" aria-live="polite" aria-label="Countdown to Pheras">
+          <div class="cd-cell"><span class="cd-val" id="cdDays">--</span><span class="cd-lbl">Days</span></div>
+          <div class="cd-cell"><span class="cd-val" id="cdHours">--</span><span class="cd-lbl">Hours</span></div>
+          <div class="cd-cell"><span class="cd-val" id="cdMins">--</span><span class="cd-lbl">Mins</span></div>
+          <div class="cd-cell"><span class="cd-val" id="cdSecs">--</span><span class="cd-lbl">Secs</span></div>
+        </div>
+
+        <button class="btn-sage" id="addCalBtn" type="button">Add to calendar</button>
+      </section>
+
+      <!-- 05. WEDDING FESTIVITIES — VERTICAL ARCH CARDS -->
+      <section class="section-block" aria-label="Wedding Festivities">
+        <h2 class="script" style="font-size: 46px; color: var(--ink); font-weight: 400;">Wedding Festivities</h2>
+        <div class="floral-motif" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#e8b4bc"/><circle cx="10" cy="10" r="3" fill="#c9a66b"/></svg>
+        </div>
+
+        <div class="ceremony-stack">
+          <!-- Mata Pujan -->
+          <article class="arch-card paper">
+            <svg class="ceremony-art" viewBox="0 0 180 112" fill="none" aria-hidden="true">
+              <circle cx="90" cy="94" r="36" fill="#f7e2b2" fill-opacity="0.35" />
+              <path d="M76 46 L66 26 M90 44 L90 18 M104 46 L114 26" stroke="#4f7c3e" stroke-width="5" stroke-linecap="round" />
+              <circle cx="90" cy="36" r="13" fill="#8b5a2b" />
+              <path d="M68 88 C62 66, 72 48, 90 48 C108 48, 118 66, 112 88 Z" fill="#d9a849" />
+              <ellipse cx="90" cy="92" rx="44" ry="8" fill="#c99535" />
+              <circle cx="38" cy="82" r="5" fill="#ffb82e" /><path d="M26 88 Q38 100 50 88 Z" fill="#a85626" />
+              <circle cx="142" cy="82" r="5" fill="#ffb82e" /><path d="M130 88 Q142 100 154 88 Z" fill="#a85626" />
+              <circle cx="58" cy="96" r="6" fill="#e68a19" /><circle cx="122" cy="96" r="6" fill="#e68a19" />
+            </svg>
+            <h3 class="ceremony-script-title">Mata Pujan</h3>
+            <div class="c-date">Wednesday, 17 February 2027 · 10:00 am</div>
+            <div class="c-venue">Agarwal Niwas</div>
+            <div class="c-dress">Dress code: Traditional wear <span class="c-swatch" style="background: var(--saffron);"></span> Saffron</div>
+          </article>
+
+          <!-- Haldi -->
+          <article class="arch-card paper">
+            <svg class="ceremony-art" viewBox="0 0 180 112" fill="none" aria-hidden="true">
+              <rect x="34" y="72" width="112" height="12" rx="3" fill="#9c6b3b" />
+              <rect x="44" y="84" width="12" height="14" fill="#7c5229" />
+              <rect x="124" y="84" width="12" height="14" fill="#7c5229" />
+              <path d="M56 46 C60 72, 120 72, 124 46 Z" fill="#deb252" />
+              <ellipse cx="90" cy="46" rx="34" ry="8" fill="#f3c526" />
+              <path d="M18 82 Q34 72 50 88 L30 96 Z" fill="#f2cf4e" />
+              <circle cx="136" cy="68" r="8" fill="#f0b71e" /><circle cx="150" cy="76" r="7" fill="#e69a12" />
+            </svg>
+            <h3 class="ceremony-script-title">Haldi</h3>
+            <div class="c-date">Thursday, 18 February 2027 · 11:00 am</div>
+            <div class="c-venue">Garden Lawns</div>
+            <div class="c-dress">Dress code: Wear yellow <span class="c-swatch" style="background: var(--turmeric);"></span> Yellow</div>
+          </article>
+
+          <!-- Mehendi -->
+          <article class="arch-card paper">
+            <svg class="ceremony-art" viewBox="0 0 180 112" fill="none" aria-hidden="true">
+              <ellipse cx="90" cy="84" rx="58" ry="14" fill="#e2ebd9" stroke="#2c6b4f" stroke-width="1.5" />
+              <circle cx="62" cy="74" r="16" stroke="#2c6b4f" stroke-width="4" />
+              <circle cx="74" cy="78" r="14" stroke="#47916f" stroke-width="3" />
+              <polygon points="98,86 114,34 122,86" fill="#2c6b4f" />
+              <polygon points="118,86 132,42 138,86" fill="#1e4d38" />
+              <circle cx="48" cy="86" r="4" fill="#fffdf8" /><circle cx="136" cy="86" r="4" fill="#fffdf8" />
+            </svg>
+            <h3 class="ceremony-script-title">Mehendi</h3>
+            <div class="c-date">Thursday, 18 February 2027 · 4:00 pm</div>
+            <div class="c-venue">The Courtyard</div>
+            <div class="c-dress">Dress code: Wear green <span class="c-swatch" style="background: var(--emerald);"></span> Green</div>
+          </article>
+
+          <!-- Sangeet -->
+          <article class="arch-card paper">
+            <svg class="ceremony-art" viewBox="0 0 180 112" fill="none" aria-hidden="true">
+              <path d="M22 24 Q90 4 158 24 L148 96 H32 Z" fill="#f3d8da" fill-opacity="0.6" stroke="#c9a66b" />
+              <circle cx="52" cy="26" r="3" fill="#ffd97a" /><circle cx="90" cy="20" r="3.5" fill="#ffd97a" /><circle cx="128" cy="26" r="3" fill="#ffd97a" />
+              <ellipse cx="90" cy="72" rx="34" ry="18" fill="#8c4e24" stroke="#e4c686" stroke-width="1.5" />
+              <ellipse cx="60" cy="72" rx="7" ry="16" fill="#f6e9ce" stroke="#e4c686" />
+              <ellipse cx="120" cy="72" rx="7" ry="16" fill="#f6e9ce" stroke="#e4c686" />
+              <path d="M68 58 L82 86 L96 56 L110 86" stroke="#e4c686" stroke-width="1.5" />
+            </svg>
+            <h3 class="ceremony-script-title">Sangeet</h3>
+            <div class="c-date">Friday, 19 February 2027 · 7:30 pm</div>
+            <div class="c-venue">Darbar Hall</div>
+            <div class="c-dress">Dress code: Indo-western <span class="c-swatch" style="background: var(--plum);"></span> Plum</div>
+          </article>
+
+          <!-- Baraat & Pheras -->
+          <article class="arch-card paper">
+            <svg class="ceremony-art" viewBox="0 0 180 112" fill="none" aria-hidden="true">
+              <rect x="16" y="84" width="148" height="22" rx="6" fill="#a8c9ce" fill-opacity="0.6" />
+              <path d="M36 32 Q90 12 144 32 Z" fill="#fdf6ea" stroke="#9e2430" stroke-width="1.8" />
+              <rect x="44" y="32" width="5" height="52" fill="#c9a66b" />
+              <rect x="74" y="32" width="4" height="52" fill="#c9a66b" />
+              <rect x="102" y="32" width="4" height="52" fill="#c9a66b" />
+              <rect x="131" y="32" width="5" height="52" fill="#c9a66b" />
+              <path d="M44 38 Q90 54 136 38" stroke="#9e2430" stroke-width="3" fill="none" />
+            </svg>
+            <h3 class="ceremony-script-title">Baraat &amp; Pheras</h3>
+            <div class="c-date">Saturday, 20 February 2027</div>
+            <div class="c-time">Baraat at 7:00 pm</div>
+            <div class="c-time">Pheras at 9:15 pm</div>
+            <div class="c-venue">Lakeside Mandap, Lakshmi Vilas Bagh</div>
+            <div class="c-dress">Dress code: Red &amp; gold <span class="c-swatch" style="background: var(--crimson);"></span><span class="c-swatch" style="background: var(--gold);"></span></div>
+          </article>
+
+          <!-- Grand Reception -->
+          <article class="arch-card luminous">
+            <svg class="ceremony-art" viewBox="0 0 180 112" fill="none" aria-hidden="true">
+              <path d="M42 96 V48 Q42 14 90 14 Q138 14 138 48 V96" stroke="#c9a66b" stroke-width="2" fill="none" />
+              <path d="M90 14 V28 M68 38 Q90 54 112 38" stroke="#c9a66b" stroke-width="1.5" />
+              <circle cx="72" cy="44" r="3" fill="#fff6cc" /><circle cx="90" cy="48" r="3.5" fill="#fff6cc" /><circle cx="108" cy="44" r="3" fill="#fff6cc" />
+              <circle cx="58" cy="92" r="10" fill="#ffffff" stroke="#e3d5c1" />
+              <circle cx="90" cy="90" r="12" fill="#f7e1e4" />
+              <circle cx="122" cy="92" r="10" fill="#ffffff" stroke="#e3d5c1" />
+            </svg>
+            <h3 class="ceremony-script-title">Grand Reception</h3>
+            <div class="c-date">Sunday, 21 February 2027 · 8:00 pm</div>
+            <div class="c-venue">Sheesh Mahal Lawns</div>
+            <div class="c-dress">Dress code: Black tie &amp; sarees <span class="c-swatch" style="background: #1d1d1f;"></span><span class="c-swatch" style="background: var(--champagne);"></span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 06. GALLERY — WEDDING GLIMPSES -->
+      <section class="section-block" aria-label="Wedding Glimpses Gallery">
+        <h2 class="script" style="font-size: 46px; color: var(--ink); font-weight: 400;">Wedding Glimpses</h2>
+        <div class="floral-motif" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#e8b4bc"/><circle cx="10" cy="10" r="3" fill="#c9a66b"/></svg>
+        </div>
+
+        <div class="gallery-frame-outer">
+          <button class="gallery-arrow prev" id="galPrevBtn" type="button" aria-label="Previous image">&#8249;</button>
+          <div class="gallery-viewport" id="galleryViewport">
+            <div class="gallery-slide active">
+              <svg viewBox="0 0 320 240" width="100%" height="100%">
+                <rect width="320" height="240" fill="#f5e3e1" />
+                <ellipse cx="160" cy="186" rx="108" ry="24" fill="#f8f1eb" stroke="#c9a66b" stroke-width="2" />
+                <ellipse cx="160" cy="182" rx="92" ry="16" fill="#a8c9ce" />
+                <rect x="150" y="96" width="20" height="86" fill="#e7d6cf" />
+                <ellipse cx="160" cy="120" rx="52" ry="12" fill="#f8f1eb" stroke="#c9a66b" />
+                <ellipse cx="160" cy="86" rx="30" ry="8" fill="#f8f1eb" stroke="#c9a66b" />
+                <path d="M160 82 Q132 54 114 118 M160 82 Q188 54 206 118" stroke="#e4f2f4" stroke-width="3" fill="none" />
+              </svg>
+            </div>
+            <div class="gallery-slide">
+              <svg viewBox="0 0 320 240" width="100%" height="100%">
+                <rect width="320" height="240" fill="#fbf0c9" />
+                <rect x="64" y="156" width="192" height="20" rx="4" fill="#946233" />
+                <path d="M98 92 C106 154, 214 154, 222 92 Z" fill="#dca946" />
+                <ellipse cx="160" cy="92" rx="62" ry="14" fill="#f4c625" />
+                <circle cx="80" cy="144" r="14" fill="#f0b61a" /><circle cx="240" cy="144" r="14" fill="#e89a14" />
+              </svg>
+            </div>
+            <div class="gallery-slide">
+              <svg viewBox="0 0 320 240" width="100%" height="100%">
+                <rect width="320" height="240" fill="#5e2a44" />
+                <path d="M0 0 Q160 90 320 0 Z" fill="#e9c8c9" />
+                <circle cx="96" cy="54" r="5" fill="#ffe188" /><circle cx="160" cy="68" r="6" fill="#ffe188" /><circle cx="224" cy="54" r="5" fill="#ffe188" />
+                <ellipse cx="160" cy="154" rx="62" ry="34" fill="#8b4e24" stroke="#e8cfa0" stroke-width="2" />
+                <ellipse cx="106" cy="154" rx="14" ry="28" fill="#f7ebcf" stroke="#e8cfa0" stroke-width="2" />
+                <ellipse cx="214" cy="154" rx="14" ry="28" fill="#f7ebcf" stroke="#e8cfa0" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="gallery-slide">
+              <svg viewBox="0 0 320 240" width="100%" height="100%">
+                <rect width="320" height="240" fill="#f9e6d8" />
+                <rect x="0" y="168" width="320" height="72" fill="#9bc2c7" />
+                <path d="M56 64 Q160 22 264 64 Z" fill="#fdf6ea" stroke="#9e2430" stroke-width="3" />
+                <rect x="74" y="64" width="8" height="104" fill="#c9a66b" />
+                <rect x="128" y="64" width="6" height="104" fill="#c9a66b" />
+                <rect x="186" y="64" width="6" height="104" fill="#c9a66b" />
+                <rect x="238" y="64" width="8" height="104" fill="#c9a66b" />
+              </svg>
+            </div>
+          </div>
+          <button class="gallery-arrow next" id="galNextBtn" type="button" aria-label="Next image">&#8250;</button>
+        </div>
+
+        <p class="gallery-caption" id="galleryCaption">The Blush Fountain Courtyard</p>
+
+        <div class="gallery-thumbs" role="tablist" aria-label="Gallery thumbnails">
+          <button class="thumb-btn active" data-idx="0" type="button" aria-label="Fountain courtyard">1</button>
+          <button class="thumb-btn" data-idx="1" type="button" aria-label="Haldi arrangement">2</button>
+          <button class="thumb-btn" data-idx="2" type="button" aria-label="Sangeet canopy">3</button>
+          <button class="thumb-btn" data-idx="3" type="button" aria-label="Lakeside mandap">4</button>
+        </div>
+      </section>
+
+      <!-- 07. LOCATION — PULL-DOWN VENUE SCROLL -->
+      <section class="section-block" aria-label="How to Reach">
+        <h2 class="script" style="font-size: 46px; color: var(--ink); font-weight: 400;">How to Reach</h2>
+        <div class="floral-motif" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#e8b4bc"/><circle cx="10" cy="10" r="3" fill="#c9a66b"/></svg>
+        </div>
+        <p id="pullCueText" style="font-size: 14.5px; font-style: italic; color: var(--ink-muted);">Pull to reveal the venue</p>
+
+        <div class="scroll-box">
+          <div class="gold-roller"></div>
+          <div class="parchment-body paper" id="venueParchment">
+            <div class="parchment-inner">
+              <svg viewBox="0 0 280 112" width="100%" style="border-radius: 8px; border: 1px solid rgba(201,166,107,0.4);" aria-hidden="true">
+                <rect width="280" height="112" fill="#f9e6d8" />
+                <circle cx="212" cy="28" r="14" fill="#f4cb8e" />
+                <path d="M0 72 Q52 46 108 68 T206 64 T280 72 V112 H0 Z" fill="#d9b4a3" />
+                <rect x="64" y="44" width="94" height="28" fill="#fbf4e8" />
+                <rect x="0" y="72" width="280" height="40" fill="#9bc2c7" />
+              </svg>
+              <div class="serif" style="font-size: 21px; font-weight: 600; color: var(--ink); margin-top: 8px;">Lakshmi Vilas Bagh</div>
+              <p style="font-size: 14.5px; color: var(--ink-muted); margin: 4px 0 12px;">
+                Lake Pichola Road, Hanuman Ghat<br />Udaipur, Rajasthan 313001
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;">
+                <a class="btn-sage" style="padding: 9px 18px; font-size: 14.5px;" href="https://www.google.com/maps/search/?api=1&query=Lakshmi+Vilas+Bagh%2C+Lake+Pichola+Road%2C+Hanuman+Ghat%2C+Udaipur%2C+Rajasthan+313001" target="_blank" rel="noopener noreferrer">Get Directions</a>
+                <button class="btn-outline-plum" id="copyAddrBtn" style="padding: 9px 16px; font-size: 14.5px;" type="button">Copy address</button>
+              </div>
+              <div id="copyStatus" style="font-size: 13px; color: var(--emerald); font-weight: 700; min-height: 18px; margin-top: 6px;"></div>
+            </div>
+          </div>
+          <div class="gold-roller"></div>
+          <button class="dusty-tassel" id="tasselBtn" type="button" aria-label="Pull or tap tassel to reveal the venue">
+            <span class="tassel-line"></span>
+            <span class="tassel-knot"></span>
+            <span class="tassel-fringe"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 08. RSVP -->
+      <section class="section-block" aria-label="RSVP">
+        <h2 class="script" style="font-size: 46px; color: var(--ink); font-weight: 400;">Kindly Respond</h2>
+        <div class="floral-motif" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#e8b4bc"/><circle cx="10" cy="10" r="3" fill="#c9a66b"/></svg>
+        </div>
+
+        <form class="rsvp-panel paper" id="rsvpForm">
+          <div class="form-group">
+            <label class="form-label" for="guestName">Guest Name</label>
+            <input class="form-input" id="guestName" type="text" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="attendance">Attendance</label>
+            <select class="form-input" id="attendance">
+              <option value="Joyfully attending">Joyfully attending</option>
+              <option value="Regretfully unable to attend">Regretfully unable to attend</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="partySize">Party Size</label>
+            <input class="form-input" id="partySize" type="number" min="1" max="10" value="2" required />
+          </div>
+          <button class="btn-sage" style="width: 100%;" type="submit">Share my RSVP</button>
+          <div id="rsvpStatus" style="font-size: 13.5px; color: var(--emerald); text-align: center; margin-top: 8px; min-height: 18px; font-weight: 600;"></div>
+        </form>
+      </section>
+
+      <!-- THANK-YOU COURTYARD -->
+      <section class="thankyou-section" aria-label="Thank You">
+        <h2 class="script" style="font-size: 48px; color: var(--ink); font-weight: 400;">Thank You</h2>
+        <p style="font-size: 16px; font-style: italic; color: var(--ink-muted); max-width: 280px; margin: 4px auto 12px;">
+          “Your presence will make our celebration even more special.”
+        </p>
+        <p style="font-size: 14.5px; color: var(--ink);">With love,</p>
+        <div class="script" style="font-size: 38px; color: var(--ink); margin-bottom: 10px;">Vihaan &amp; Ishita</div>
+
+        <svg viewBox="0 0 480 200" width="100%" style="display: block;" fill="none" aria-hidden="true">
+          <rect x="0" y="132" width="480" height="68" fill="#e6d1ce" />
+          <polygon points="180,200 220,132 260,132 300,200" fill="#f7eee9" />
+          <rect x="44" y="80" width="8" height="52" fill="#8b7369" /><ellipse cx="48" cy="58" rx="22" ry="34" fill="#9eb095" />
+          <rect x="428" y="80" width="8" height="52" fill="#8b7369" /><ellipse cx="432" cy="58" rx="22" ry="34" fill="#9eb095" />
+          <path d="M116 132 L108 108 H140 L132 132 Z" fill="#d9c2bc" /><circle cx="124" cy="102" r="14" fill="#ebb9bf" />
+          <path d="M348 132 L340 108 H372 L364 132 Z" fill="#d9c2bc" /><circle cx="356" cy="102" r="14" fill="#ebb9bf" />
+          <ellipse cx="240" cy="144" rx="76" ry="14" fill="#f7eee9" stroke="#c9a66b" />
+          <ellipse cx="240" cy="142" rx="64" ry="9" fill="#b4d2d6" />
+          <rect x="233" y="98" width="14" height="44" fill="#eadad4" />
+          <ellipse cx="240" cy="104" rx="34" ry="7" fill="#f7eee9" stroke="#c9a66b" />
+        </svg>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Music Control -->
+  <button class="music-fab" id="musicBtn" type="button" aria-label="Play or pause wedding music" aria-pressed="false">
+    <svg id="musicSvg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <path d="M8 5v14l11-7z" />
+    </svg>
+  </button>
+
+  <script>
+    (function () {
+      const audioEl = document.getElementById('bgMusic');
+      const musicBtn = document.getElementById('musicBtn');
+      const musicSvg = document.getElementById('musicSvg');
+      let isPlaying = false;
+      let ctx = null;
+      let timer = null;
+
+      function setMusicState(playing) {
+        isPlaying = playing;
+        musicBtn.setAttribute('aria-pressed', String(playing));
+        musicSvg.innerHTML = playing
+          ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+      }
+
+      function startGentleAmbient() {
+        try {
+          if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+          if (ctx.state === 'suspended') ctx.resume();
+          const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66];
+          let i = 0;
+          clearInterval(timer);
+          timer = setInterval(() => {
+            if (!isPlaying || !ctx) return;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = notes[i % notes.length];
+            g.gain.setValueAtTime(0.001, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.03, ctx.currentTime + 0.14);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.4);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(); osc.stop(ctx.currentTime + 1.5);
+            i++;
+          }, 1650);
+        } catch (e) {}
+      }
+
+      function toggleMusic(forcePlay = false) {
+        if (audioEl.querySelector('source') || audioEl.src) {
+          if (forcePlay || audioEl.paused) {
+            audioEl.play().then(() => setMusicState(true)).catch(() => setMusicState(false));
+          } else {
+            audioEl.pause();
+            setMusicState(false);
+          }
+        } else {
+          if (forcePlay || !isPlaying) {
+            setMusicState(true);
+            startGentleAmbient();
+          } else {
+            setMusicState(false);
+            clearInterval(timer);
+          }
+        }
+      }
+
+      musicBtn.addEventListener('click', () => toggleMusic(false));
+
+      // 01. Cover Open -> Curtains Part -> Names Reveal
+      const cover = document.getElementById('gatefoldCover');
+      const hero = document.getElementById('stageHero');
+      let opened = false;
+
+      document.getElementById('openCoverBtn').addEventListener('click', () => {
+        if (opened) return;
+        opened = true;
+        toggleMusic(true);
+        cover.classList.add('open');
+        setTimeout(() => {
+          hero.classList.add('curtains-open');
+          cover.classList.add('hidden');
+          document.querySelectorAll('.seq-item').forEach((el, idx) => {
+            setTimeout(() => el.classList.add('show'), 250 + idx * 240);
+          });
+        }, 780);
+      });
+
+      // 04. Sage Glitter Heart Scratch
+      const canvas = document.getElementById('sageHeartCanvas');
+      const cctx = canvas.getContext('2d');
+      let scratching = false;
+      let heartRevealed = false;
+
+      (function paintSageHeart() {
+        cctx.save();
+        const p = new Path2D('M137,238 C137,238 18,164 18,84 C18,35 58,12 96,12 C116,12 130,24 137,37 C144,24 158,12 178,12 C216,12 256,35 256,84 C256,164 137,238 137,238 Z');
+        cctx.clip(p);
+        const grad = cctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, '#dbe4d4');
+        grad.addColorStop(0.5, '#b6c5ad');
+        grad.addColorStop(1, '#9ab08f');
+        cctx.fillStyle = grad;
+        cctx.fillRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < 420; i++) {
+          cctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.55)' : 'rgba(92,115,84,0.28)';
+          cctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2, 2);
+        }
+        cctx.restore();
+      })();
+
+      function revealHeart() {
+        if (heartRevealed) return;
+        heartRevealed = true;
+        canvas.classList.add('cleared');
+      }
+
+      function doScratch(e) {
+        if (!scratching || heartRevealed) return;
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        const x = ((pt.clientX - rect.left) / rect.width) * canvas.width;
+        const y = ((pt.clientY - rect.top) / rect.height) * canvas.height;
+        cctx.globalCompositeOperation = 'destination-out';
+        cctx.beginPath();
+        cctx.arc(x, y, 22, 0, Math.PI * 2);
+        cctx.fill();
+        const data = cctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let cleared = 0;
+        for (let i = 3; i < data.length; i += 16) if (data[i] === 0) cleared++;
+        if (cleared / ((canvas.width * canvas.height) / 4) > 0.45) revealHeart();
+      }
+
+      canvas.addEventListener('pointerdown', (e) => { scratching = true; doScratch(e); });
+      canvas.addEventListener('pointermove', doScratch);
+      window.addEventListener('pointerup', () => { scratching = false; });
+      document.getElementById('tapRevealDateBtn').addEventListener('click', revealHeart);
+
+      // Countdown to 20 Feb 2027 9:15 pm IST (+05:30)
+      const targetMs = new Date('2027-02-20T21:15:00+05:30').getTime();
+      function tick() {
+        const diff = Math.max(0, targetMs - Date.now());
+        document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+      tick(); setInterval(tick, 1000);
+
+      // .ics Calendar Download
+      document.getElementById('addCalBtn').addEventListener('click', () => {
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Vihaan and Ishita Wedding//EN',
+          'BEGIN:VEVENT',
+          'UID:vihaan-ishita-2027@wedding',
+          'DTSTAMP:20261220T120000Z',
+          'DTSTART:20270220T154500Z',
+          'DTEND:20270220T184500Z',
+          'SUMMARY:Vihaan & Ishita — Pheras',
+          'LOCATION:Lakshmi Vilas Bagh, Lake Pichola Road, Hanuman Ghat, Udaipur, Rajasthan 313001',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'vihaan-ishita-wedding.ics';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      // 06. Gallery Controls
+      const captions = [
+        'The Blush Fountain Courtyard',
+        'Haldi Celebration Arrangement',
+        'The Sangeet Canopy',
+        'The Lakeside Mandap'
+      ];
+      const slides = Array.from(document.querySelectorAll('.gallery-slide'));
+      const thumbs = Array.from(document.querySelectorAll('.thumb-btn'));
+      const capEl = document.getElementById('galleryCaption');
+      let gIdx = 0;
+
+      function showSlide(n) {
+        gIdx = (n + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === gIdx));
+        thumbs.forEach((t, i) => t.classList.toggle('active', i === gIdx));
+        capEl.textContent = captions[gIdx];
+      }
+
+      document.getElementById('galPrevBtn').addEventListener('click', () => showSlide(gIdx - 1));
+      document.getElementById('galNextBtn').addEventListener('click', () => showSlide(gIdx + 1));
+      thumbs.forEach((t) => t.addEventListener('click', () => showSlide(Number(t.dataset.idx))));
+
+      // 07. Location Pull-Down Scroll
+      const parchment = document.getElementById('venueParchment');
+      const tassel = document.getElementById('tasselBtn');
+      const cueText = document.getElementById('pullCueText');
+      let sOpen = false, drag = false, y0 = 0;
+
+      function openVenueScroll() {
+        sOpen = true;
+        parchment.style.height = '';
+        parchment.classList.add('open');
+        cueText.textContent = 'Lakshmi Vilas Bagh, Udaipur';
+      }
+
+      tassel.addEventListener('click', () => { if (!sOpen) openVenueScroll(); });
+      tassel.addEventListener('pointerdown', (e) => {
+        if (sOpen) return;
+        drag = true; y0 = e.clientY;
+        parchment.style.transition = 'none';
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!drag || sOpen) return;
+        const d = Math.max(0, Math.min(356, e.clientY - y0));
+        parchment.style.height = d + 'px';
+        if (d > 86) { drag = false; parchment.style.transition = ''; openVenueScroll(); }
+      });
+      window.addEventListener('pointerup', () => {
+        if (!drag || sOpen) return;
+        drag = false; parchment.style.transition = ''; parchment.style.height = '';
+      });
+
+      document.getElementById('copyAddrBtn').addEventListener('click', async () => {
+        const addr = 'Lakshmi Vilas Bagh, Lake Pichola Road, Hanuman Ghat, Udaipur, Rajasthan 313001';
+        const st = document.getElementById('copyStatus');
+        try { await navigator.clipboard.writeText(addr); } catch {}
+        st.textContent = 'Address copied';
+        setTimeout(() => { st.textContent = ''; }, 3000);
+      });
+
+      // 08. RSVP Share / Copy Fallback
+      document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        const att = document.getElementById('attendance').value;
+        const size = document.getElementById('partySize').value;
+        const msg = `RSVP for Vihaan & Ishita's Wedding\nName: ${name}\nStatus: ${att}\nParty Size: ${size}`;
+        const st = document.getElementById('rsvpStatus');
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'RSVP — Vihaan & Ishita', text: msg });
+            st.textContent = 'RSVP shared!';
+            return;
+          } catch {}
+        }
+        try { await navigator.clipboard.writeText(msg); } catch {}
+        st.textContent = 'RSVP message copied — ready to send!';
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+.shell {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  overflow-y: auto;
+  padding: clamp(42px, 8vh, 86px) 20px 36px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 135, 147, 0.18), transparent 44%),
+    #1b1016;
+  color: #fff7ef;
+}
+
+.header,
+.grid,
+.note,
+.returnLink {
+  width: min(100%, 900px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.header {
+  text-align: center;
+}
+
+.kicker {
+  margin-bottom: 18px;
+  color: #e2c58a;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.header h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(38px, 8vw, 64px);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.intro {
+  max-width: 610px;
+  margin: 20px auto 0;
+  color: rgba(255, 247, 239, 0.74);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  min-height: 225px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 228, 189, 0.25);
+  border-radius: 20px;
+  color: inherit;
+  background: linear-gradient(145deg, rgba(255, 247, 239, 0.09), rgba(255, 247, 239, 0.025));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+  text-decoration: none;
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 228, 189, 0.56);
+  background: linear-gradient(145deg, rgba(255, 247, 239, 0.13), rgba(255, 247, 239, 0.045));
+}
+
+.card:focus-visible,
+.returnLink:focus-visible {
+  outline: 2px solid #f5e4bd;
+  outline-offset: 4px;
+}
+
+.card[data-version="v1"] {
+  --swatch-one: #5a1d30;
+  --swatch-two: #d7b572;
+  --swatch-three: #e5b7bd;
+}
+
+.card[data-version="v2"] {
+  --swatch-one: #6b273b;
+  --swatch-two: #f5e6d5;
+  --swatch-three: #d9b677;
+}
+
+.card[data-version="v3"] {
+  --swatch-one: #f7efe3;
+  --swatch-two: #d6a8a7;
+  --swatch-three: #8e6d3f;
+}
+
+.card[data-version="v4"] {
+  --swatch-one: #a7b49a;
+  --swatch-two: #e8bbc1;
+  --swatch-three: #d9bd81;
+}
+
+.number {
+  color: rgba(255, 247, 239, 0.62);
+  font-size: 11px;
+  letter-spacing: 1.8px;
+}
+
+.swatches {
+  display: flex;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.swatches i {
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(255, 247, 239, 0.32);
+  border-radius: 50%;
+  background: var(--swatch-one);
+}
+
+.swatches i:nth-child(2) {
+  background: var(--swatch-two);
+}
+
+.swatches i:nth-child(3) {
+  background: var(--swatch-three);
+}
+
+.card h2 {
+  margin-top: 12px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(24px, 4vw, 31px);
+  font-weight: 400;
+}
+
+.card p {
+  max-width: 380px;
+  margin-top: 8px;
+  color: rgba(255, 247, 239, 0.72);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.open {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 18px;
+  color: #f5e4bd;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 16px 18px;
+  border: 1px solid rgba(245, 228, 189, 0.16);
+  border-radius: 14px;
+  color: rgba(255, 247, 239, 0.68);
+  background: rgba(255, 247, 239, 0.035);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.note > span {
+  color: #e2c58a;
+}
+
+.returnLink {
+  display: block;
+  margin-top: 24px;
+  color: rgba(255, 247, 239, 0.72);
+  font-size: 13px;
+  text-align: center;
+  text-decoration-color: rgba(255, 247, 239, 0.3);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 620px) {
+  .shell {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .card {
+    min-height: 205px;
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
