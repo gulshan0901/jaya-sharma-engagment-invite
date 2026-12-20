@@ -10,7 +10,11 @@ const rsvpMessage = [
   "",
   "Best wishes to both of you! 💐",
 ].join("\n");
-const slideCount = 5;
+const invitationUrl = "https://rohit-jaya-engagement-invite.vercel.app/";
+const slideCount = 6;
+
+type TransitionDirection = "next" | "previous";
+type ShareStatus = "idle" | "shared" | "copied" | "error";
 
 type Countdown = {
   days: number;
@@ -37,10 +41,12 @@ export default function Home() {
   const [current, setCurrent] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
   const [departed, setDeparted] = useState<number | null>(null);
+  const [leavingDirection, setLeavingDirection] = useState<TransitionDirection | null>(null);
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
+  const [shareStatus, setShareStatus] = useState<ShareStatus>("idle");
   const [countdown, setCountdown] = useState<Countdown | null>({
     days: 0,
     hours: 0,
@@ -53,6 +59,8 @@ export default function Home() {
   const musicOnRef = useRef(false);
   const currentRef = useRef(0);
   const transitioningRef = useRef(false);
+  const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
+  const swipeHandledRef = useRef(false);
 
   const playChime = useCallback(() => {
     const audioContext = audioContextRef.current;
@@ -75,7 +83,7 @@ export default function Home() {
     });
   }, []);
 
-  const createSparkles = useCallback(() => {
+  const createSparkles = useCallback((direction: TransitionDirection) => {
     const container = invitationRef.current;
     if (!container) return;
 
@@ -83,7 +91,8 @@ export default function Home() {
       const sparkle = document.createElement("i");
       sparkle.className = "spark";
       sparkle.style.top = `${Math.random() * container.clientHeight}px`;
-      sparkle.style.setProperty("--dx", `${40 + Math.random() * 190}px`);
+      const directionMultiplier = direction === "next" ? 1 : -1;
+      sparkle.style.setProperty("--dx", `${directionMultiplier * (40 + Math.random() * 190)}px`);
       sparkle.style.setProperty("--dy", `${Math.random() * 90 - 45}px`);
       sparkle.style.animationDuration = `${0.9 + Math.random() * 0.8}s`;
       sparkle.style.animationDelay = `${Math.random() * 0.35}s`;
@@ -93,50 +102,7 @@ export default function Home() {
     }
   }, []);
 
-  const advance = useCallback(() => {
-    if (transitioningRef.current || currentRef.current >= slideCount - 1) return;
-
-    if (currentRef.current === 0 && !envelopeOpened) {
-      setEnvelopeOpened(true);
-      transitioningRef.current = true;
-      playChime();
-      window.setTimeout(() => {
-        transitioningRef.current = false;
-        advanceSlide();
-      }, 2600);
-      return;
-    }
-
-    advanceSlide();
-
-    function advanceSlide() {
-      if (transitioningRef.current || currentRef.current >= slideCount - 1) return;
-      transitioningRef.current = true;
-      const outgoing = currentRef.current;
-      setLeaving(outgoing);
-      setDeparted(null);
-      currentRef.current += 1;
-      setCurrent(currentRef.current);
-      const shade = cardShadeRef.current;
-      if (shade) {
-        shade.classList.remove("play");
-        void shade.offsetWidth;
-        shade.classList.add("play");
-      }
-      createSparkles();
-      playChime();
-
-      if (currentRef.current === 2) createConfetti();
-
-      window.setTimeout(() => {
-        setDeparted(outgoing);
-        setLeaving(null);
-        transitioningRef.current = false;
-      }, 1200);
-    }
-  }, [createSparkles, envelopeOpened, playChime]);
-
-  const createConfetti = () => {
+  function createConfetti() {
     const container = invitationRef.current;
     if (!container) return;
 
@@ -152,7 +118,74 @@ export default function Home() {
       container.appendChild(piece);
       window.setTimeout(() => piece.remove(), 5000);
     }
-  };
+  }
+
+  const navigateTo = useCallback((target: number) => {
+    if (
+      transitioningRef.current ||
+      target < 0 ||
+      target >= slideCount ||
+      target === currentRef.current
+    ) {
+      return;
+    }
+
+    transitioningRef.current = true;
+    const outgoing = currentRef.current;
+    const direction: TransitionDirection = target > outgoing ? "next" : "previous";
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setLeaving(outgoing);
+    setLeavingDirection(direction);
+    setDeparted(null);
+    currentRef.current = target;
+    setCurrent(target);
+    if (target > 0) setEnvelopeOpened(true);
+
+    const shade = cardShadeRef.current;
+    if (shade) {
+      shade.classList.remove("play");
+      shade.classList.toggle("reverse", direction === "previous");
+      if (!reduceMotion) {
+        void shade.offsetWidth;
+        shade.classList.add("play");
+      }
+    }
+
+    if (!reduceMotion) {
+      createSparkles(direction);
+      if (target === 2) createConfetti();
+    }
+    playChime();
+
+    window.setTimeout(() => {
+      setDeparted(outgoing);
+      setLeaving(null);
+      setLeavingDirection(null);
+      transitioningRef.current = false;
+    }, reduceMotion ? 0 : 1200);
+  }, [createSparkles, playChime]);
+
+  const advance = useCallback(() => {
+    if (transitioningRef.current || currentRef.current >= slideCount - 1) return;
+
+    if (currentRef.current === 0 && !envelopeOpened) {
+      setEnvelopeOpened(true);
+      transitioningRef.current = true;
+      playChime();
+      const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 2600;
+      window.setTimeout(() => {
+        transitioningRef.current = false;
+        navigateTo(1);
+      }, delay);
+      return;
+    }
+
+    navigateTo(currentRef.current + 1);
+  }, [envelopeOpened, navigateTo, playChime]);
+
+  const goBack = useCallback(() => {
+    if (currentRef.current > 0) navigateTo(currentRef.current - 1);
+  }, [navigateTo]);
 
   const replay = () => {
     if (transitioningRef.current) return;
@@ -161,6 +194,7 @@ export default function Home() {
     setCurrent(0);
     setLeaving(null);
     setDeparted(null);
+    setLeavingDirection(null);
     setEnvelopeOpened(false);
   };
 
@@ -224,6 +258,28 @@ export default function Home() {
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
+  const shareInvitation = async () => {
+    setShareStatus("idle");
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: "Rohit & Jaya | Engagement Invitation",
+          text: "Join us to celebrate our engagement on 17 January 2027, Gorakhpur.",
+          url: invitationUrl,
+        });
+        setShareStatus("shared");
+      } else {
+        await navigator.clipboard.writeText(invitationUrl);
+        setShareStatus("copied");
+      }
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      setShareStatus("error");
+    }
+
+    window.setTimeout(() => setShareStatus("idle"), 2500);
+  };
+
   useEffect(() => {
     const update = () => setCountdown(getCountdown());
     update();
@@ -232,6 +288,8 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const canvas = document.querySelector<HTMLCanvasElement>("#particles");
     const container = invitationRef.current;
     const context = canvas?.getContext("2d");
@@ -297,25 +355,88 @@ export default function Home() {
         if (event.target instanceof HTMLElement && event.target.closest("a, button")) return;
         event.preventDefault();
         advance();
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        if (event.target instanceof HTMLElement && event.target.closest("a, button")) return;
+        event.preventDefault();
+        goBack();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [advance]);
+  }, [advance, goBack]);
 
   const onInvitationClick = (event: React.MouseEvent<HTMLElement>) => {
-    if ((event.target as HTMLElement).closest("a, button")) return;
-    advance();
+    if (swipeHandledRef.current) {
+      swipeHandledRef.current = false;
+      return;
+    }
+    if (event.target instanceof Element && event.target.closest("a, button")) return;
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const isLeftEdgeTap = event.clientX - bounds.left <= bounds.width * 0.18;
+    if (isLeftEdgeTap && currentRef.current > 0) {
+      goBack();
+    } else {
+      advance();
+    }
   };
 
+  const onPointerDown = (event: React.PointerEvent<HTMLElement>) => {
+    swipeHandledRef.current = false;
+    if (event.target instanceof Element && event.target.closest("a, button")) {
+      pointerStartRef.current = null;
+      return;
+    }
+    pointerStartRef.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const onPointerUp = (event: React.PointerEvent<HTMLElement>) => {
+    const start = pointerStartRef.current;
+    pointerStartRef.current = null;
+    if (!start) return;
+
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (Math.abs(deltaX) < 55 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+
+    event.preventDefault();
+    swipeHandledRef.current = true;
+    window.setTimeout(() => {
+      swipeHandledRef.current = false;
+    }, 500);
+    if (deltaX < 0) advance();
+    else goBack();
+  };
+
+  const slideClassName = (index: number) => [
+    "slide",
+    current === index && "active",
+    leaving === index && `leaving ${leavingDirection}`,
+    departed === index && "departed",
+  ].filter(Boolean).join(" ");
+
   return (
-    <main className="invitation" id="invitation" ref={invitationRef} onClick={onInvitationClick}>
+    <main
+      className="invitation"
+      id="invitation"
+      ref={invitationRef}
+      onClick={onInvitationClick}
+      onPointerDown={onPointerDown}
+      onPointerUp={onPointerUp}
+      onPointerCancel={() => { pointerStartRef.current = null; }}
+    >
       <canvas id="particles" aria-hidden="true" />
-      <div className="progress" aria-label={`Invitation screen ${current + 1} of ${slideCount}`}>
+      <div className="progress" role="group" aria-label={`Invitation progress: screen ${current + 1} of ${slideCount}`}>
         {Array.from({ length: slideCount }, (_, index) => (
-          <span key={index}>
-            <i style={{ width: index <= current ? "100%" : "0%" }} />
-          </span>
+          <button
+            key={index}
+            type="button"
+            aria-label={`Go to screen ${index + 1}`}
+            aria-current={index === current ? "step" : undefined}
+            onClick={() => navigateTo(index)}
+          >
+            <span><i style={{ width: index <= current ? "100%" : "0%" }} /></span>
+          </button>
         ))}
       </div>
 
@@ -337,7 +458,7 @@ export default function Home() {
         ↺
       </button>
 
-      <section className={`slide${current === 0 ? " active" : ""}${leaving === 0 ? " leaving" : ""}${departed === 0 ? " departed" : ""}`} aria-hidden={current !== 0}>
+      <section className={slideClassName(0)} aria-hidden={current !== 0}>
         <div className="eyebrow">A little story written in the stars</div>
         <div className={`envelope${envelopeOpened ? " open" : ""}`}>
           <div className="env-back" />
@@ -358,7 +479,7 @@ export default function Home() {
         <div className="tap">{envelopeOpened ? "Opening your invitation" : "Tap to open"}</div>
       </section>
 
-      <section className={`slide${current === 1 ? " active" : ""}${leaving === 1 ? " leaving" : ""}${departed === 1 ? " departed" : ""}`} aria-hidden={current !== 1}>
+      <section className={slideClassName(1)} aria-hidden={current !== 1}>
         <div className="eyebrow">Written in the stars</div>
         <div className="photo-frame"><div className="photo" role="img" aria-label="Rohit and Jaya" /></div>
         <div className="names">
@@ -374,7 +495,7 @@ export default function Home() {
         <div className="tap">Tap to continue</div>
       </section>
 
-      <section className={`slide${current === 2 ? " active" : ""}${leaving === 2 ? " leaving" : ""}${departed === 2 ? " departed" : ""}`} aria-hidden={current !== 2}>
+      <section className={slideClassName(2)} aria-hidden={current !== 2}>
         <div className="celebration">A NEW CHAPTER BEGINS</div>
         <h1 className="big-moment gold">We&apos;re<br />Getting<br />Engaged!</h1>
         <div className="divider" />
@@ -383,7 +504,7 @@ export default function Home() {
         <div className="tap">Tap to continue</div>
       </section>
 
-      <section className={`slide${current === 3 ? " active" : ""}${leaving === 3 ? " leaving" : ""}${departed === 3 ? " departed" : ""}`} aria-hidden={current !== 3}>
+      <section className={slideClassName(3)} aria-hidden={current !== 3}>
         <div className="eyebrow">Save the date</div>
         <h2 className="gold">The Big Day</h2>
         <div className="details">
@@ -419,7 +540,7 @@ export default function Home() {
         <div className="tap">Tap to continue</div>
       </section>
 
-      <section className={`slide${current === 4 ? " active" : ""}${leaving === 4 ? " leaving" : ""}${departed === 4 ? " departed" : ""}`} aria-hidden={current !== 4}>
+      <section className={slideClassName(4)} aria-hidden={current !== 4}>
         <div className="eyebrow">The countdown to forever</div>
         <h2 className="gold">Until we say<br />“Yes!”</h2>
         <p className="subtitle date-subtitle">17 January 2027</p>
@@ -433,18 +554,29 @@ export default function Home() {
             </>
           ) : <div className="final-note">Today is our special day! ♡</div>}
         </div>
-        <button className="action calendar" type="button" onClick={addToCalendar}>＋ Add to Calendar</button>
         <p className="subtitle presence-note">Your presence will make<br />our special day even more magical.</p>
-        <a
-          className="action primary"
-          href={`https://wa.me/918340172949?text=${encodeURIComponent(rsvpMessage)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          ♡ RSVP ON WHATSAPP
-        </a>
+      </section>
+
+      <section className={slideClassName(5)} aria-hidden={current !== 5}>
+        <div className="eyebrow">With gratitude</div>
+        <h2 className="gold">Thank you for being<br />part of our story.</h2>
         <div className="divider" />
-        <p className="final-note">With love, Rohit &amp; Jaya</p>
+        <p className="subtitle">We can&apos;t wait to celebrate with you!</p>
+        <p className="final-note">With love, Rohit &amp; Jaya ❤️</p>
+        <div className="closing-actions">
+          <a
+            className="action primary"
+            href={`https://wa.me/918340172949?text=${encodeURIComponent(rsvpMessage)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ♡ Confirm Attendance on WhatsApp
+          </a>
+          <button className="action" type="button" onClick={addToCalendar}>＋ Add to Calendar</button>
+          <button className="action" type="button" onClick={shareInvitation}>
+            {shareStatus === "shared" ? "✓ Invitation shared" : shareStatus === "copied" ? "✓ Link copied" : shareStatus === "error" ? "Share unavailable" : "↗ Share Invitation"}
+          </button>
+        </div>
       </section>
 
       <div className="card-shade" ref={cardShadeRef} aria-hidden="true" />

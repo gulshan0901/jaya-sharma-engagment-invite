@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const siteUrl = "https://rohit-jaya-engagement-invite.vercel.app";
@@ -28,6 +28,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     images: ["/og-image.jpg"],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#050b12",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
