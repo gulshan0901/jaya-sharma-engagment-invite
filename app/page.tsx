@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const venueAddress = "Gorkhpur Banquet Hall, Gorakhpur, Uttar Pradesh";
@@ -24,24 +25,32 @@ const slideNames = [
 type TransitionDirection = "next" | "previous";
 type ShareStatus = "idle" | "shared" | "copied" | "error";
 
-type Countdown = {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-};
+type Countdown =
+  | {
+      status: "upcoming";
+      days: number;
+      hours: number;
+      minutes: number;
+      seconds: number;
+    }
+  | { status: "in-progress" }
+  | { status: "ended" };
 
-function getCountdown(): Countdown | null {
-  const targetDate = new Date(2027, 0, 17, 11, 0, 0).getTime();
-  const difference = targetDate - Date.now();
+const eventStartsAt = Date.parse("2027-01-17T11:00:00+05:30");
+const eventEndsAt = Date.parse("2027-01-17T14:00:00+05:30");
 
-  if (difference <= 0) return null;
+function getCountdown(now = Date.now()): Countdown {
+  if (now >= eventEndsAt) return { status: "ended" };
+  if (now >= eventStartsAt) return { status: "in-progress" };
+
+  const remainingSeconds = Math.ceil((eventStartsAt - now) / 1_000);
 
   return {
-    days: Math.floor(difference / 86_400_000),
-    hours: Math.floor((difference % 86_400_000) / 3_600_000),
-    minutes: Math.floor((difference % 3_600_000) / 60_000),
-    seconds: Math.floor((difference % 60_000) / 1_000),
+    status: "upcoming",
+    days: Math.floor(remainingSeconds / 86_400),
+    hours: Math.floor((remainingSeconds % 86_400) / 3_600),
+    minutes: Math.floor((remainingSeconds % 3_600) / 60),
+    seconds: remainingSeconds % 60,
   };
 }
 
@@ -55,12 +64,7 @@ export default function Home() {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const [shareStatus, setShareStatus] = useState<ShareStatus>("idle");
-  const [countdown, setCountdown] = useState<Countdown | null>({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
+  const [countdown, setCountdown] = useState<Countdown | null>(null);
   const invitationRef = useRef<HTMLElement>(null);
   const cardShadeRef = useRef<HTMLDivElement>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
@@ -114,7 +118,7 @@ export default function Home() {
     const container = invitationRef.current;
     if (!container) return;
 
-    const colors = ["#d9b76c", "#f4df9d", "#b95c87", "#f5ead5", "#174739"];
+    const colors = ["#d9b76c", "#f4df9d", "#c98793", "#fff4eb", "#552033"];
     for (let index = 0; index < 40; index += 1) {
       const piece = document.createElement("i");
       piece.className = "confetti";
@@ -289,9 +293,17 @@ export default function Home() {
   };
 
   useEffect(() => {
-    const update = () => setCountdown(getCountdown());
-    update();
+    const update = () => {
+      const nextCountdown = getCountdown();
+      setCountdown((previous) =>
+        previous?.status === nextCountdown.status && nextCountdown.status !== "upcoming"
+          ? previous
+          : nextCountdown
+      );
+      if (nextCountdown.status === "ended") window.clearInterval(interval);
+    };
     const interval = window.setInterval(update, 1000);
+    update();
     return () => window.clearInterval(interval);
   }, []);
 
@@ -483,7 +495,14 @@ export default function Home() {
         <div className={`envelope${envelopeOpened ? " open" : ""}`}>
           <div className="env-back" />
           <div className="env-card">
-            <div className="env-photo" role="img" aria-label="Rohit and Jaya together" />
+            <div className="env-photo">
+              <Image
+                src="/couple.jpg"
+                alt="Rohit and Jaya together"
+                fill
+                sizes="(max-width: 480px) 68vw, 230px"
+              />
+            </div>
             <div className="env-card-copy">
               <span className="env-card-kicker">A promise written in the stars</span>
               <span className="env-card-names">Rohit <i>&amp;</i> Jaya</span>
@@ -519,7 +538,19 @@ export default function Home() {
 
       <section className={slideClassName(1)} aria-hidden={current !== 1} inert={current !== 1}>
         <div className="eyebrow">Written in the stars</div>
-        <div className="photo-frame"><div className="photo" role="img" aria-label="Rohit and Jaya" /></div>
+        <div className="photo-frame">
+          <div className="portrait-mat">
+            <Image
+              className="portrait-image"
+              src="/couple.jpg"
+              alt="Rohit Rai and Jaya Sharma together at their engagement"
+              fill
+              sizes="(max-width: 480px) 70vw, 270px"
+            />
+          </div>
+          <span className="photo-ornament photo-ornament-left" aria-hidden="true">✦</span>
+          <span className="photo-ornament photo-ornament-right" aria-hidden="true">✧</span>
+        </div>
         <div className="names">
           <h1 className="name gold">Rohit Rai</h1>
           <span className="ampersand">&amp;</span>
@@ -581,18 +612,46 @@ export default function Home() {
       <section className={slideClassName(4)} aria-hidden={current !== 4} inert={current !== 4}>
         <div className="eyebrow">The countdown to forever</div>
         <h2 className="gold">Until we say<br />“Yes!”</h2>
-        <p className="subtitle date-subtitle">17 January 2027</p>
-        <div className="countdown" aria-label="Countdown to the engagement">
-          {countdown ? (
-            <>
-              <div className="time-box"><strong>{String(countdown.days).padStart(2, "0")}</strong><small>DAYS</small></div>
-              <div className="time-box"><strong>{String(countdown.hours).padStart(2, "0")}</strong><small>HOURS</small></div>
-              <div className="time-box"><strong>{String(countdown.minutes).padStart(2, "0")}</strong><small>MIN</small></div>
-              <div className="time-box"><strong>{String(countdown.seconds).padStart(2, "0")}</strong><small>SEC</small></div>
-            </>
-          ) : <div className="final-note">Today is our special day! ♡</div>}
+        <p className="subtitle date-subtitle">
+          17 January 2027
+          <span>11:00 AM · IST</span>
+        </p>
+        <div className="countdown" role="group" aria-label="Time remaining until the engagement">
+          {countdown?.status === "upcoming" ? (
+            [
+              { label: "DAYS", value: countdown.days },
+              { label: "HOURS", value: countdown.hours },
+              { label: "MIN", value: countdown.minutes },
+              { label: "SEC", value: countdown.seconds },
+            ].map(({ label, value }) => (
+              <div className="time-box" key={label}>
+                <strong className="countdown-value" key={value}>{String(value).padStart(2, "0")}</strong>
+                <small>{label}</small>
+              </div>
+            ))
+          ) : countdown?.status === "in-progress" ? (
+            <div className="countdown-message" role="status">
+              <span className="countdown-ornament" aria-hidden="true">✦</span>
+              <strong>Today is our special day!</strong>
+              <span>Our engagement celebration is underway.</span>
+            </div>
+          ) : countdown?.status === "ended" ? (
+            <div className="countdown-message" role="status">
+              <span className="countdown-ornament" aria-hidden="true">♡</span>
+              <strong>Thank you for celebrating with us!</strong>
+              <span>We&apos;ll cherish every memory.</span>
+            </div>
+          ) : (
+            <div className="countdown-message countdown-loading" aria-hidden="true">
+              Preparing the countdown...
+            </div>
+          )}
         </div>
-        <p className="subtitle presence-note">Your presence will make<br />our special day even more magical.</p>
+        <p className="subtitle presence-note">
+          {countdown?.status === "ended"
+            ? <>Thank you for being part<br />of our celebration.</>
+            : <>Your presence will make<br />our special day even more magical.</>}
+        </p>
       </section>
 
       <section className={slideClassName(5)} aria-hidden={current !== 5} inert={current !== 5}>
