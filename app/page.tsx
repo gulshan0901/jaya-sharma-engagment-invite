@@ -40,6 +40,7 @@ export default function Home() {
     seconds: 0,
   });
   const invitationRef = useRef<HTMLElement>(null);
+  const cardShadeRef = useRef<HTMLDivElement>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const musicOnRef = useRef(false);
   const currentRef = useRef(0);
@@ -66,6 +67,24 @@ export default function Home() {
     });
   }, []);
 
+  const createSparkles = useCallback(() => {
+    const container = invitationRef.current;
+    if (!container) return;
+
+    for (let index = 0; index < 22; index += 1) {
+      const sparkle = document.createElement("i");
+      sparkle.className = "spark";
+      sparkle.style.top = `${Math.random() * container.clientHeight}px`;
+      sparkle.style.setProperty("--dx", `${40 + Math.random() * 190}px`);
+      sparkle.style.setProperty("--dy", `${Math.random() * 90 - 45}px`);
+      sparkle.style.animationDuration = `${0.9 + Math.random() * 0.8}s`;
+      sparkle.style.animationDelay = `${Math.random() * 0.35}s`;
+      sparkle.style.transform = `scale(${0.6 + Math.random()})`;
+      container.appendChild(sparkle);
+      window.setTimeout(() => sparkle.remove(), 2200);
+    }
+  }, []);
+
   const advance = useCallback(() => {
     if (transitioningRef.current || currentRef.current >= slideCount - 1) return;
 
@@ -89,6 +108,13 @@ export default function Home() {
       setLeaving(outgoing);
       currentRef.current += 1;
       setCurrent(currentRef.current);
+      const shade = cardShadeRef.current;
+      if (shade) {
+        shade.classList.remove("play");
+        void shade.offsetWidth;
+        shade.classList.add("play");
+      }
+      createSparkles();
       playChime();
 
       if (currentRef.current === 2) createConfetti();
@@ -96,9 +122,9 @@ export default function Home() {
       window.setTimeout(() => {
         setLeaving(null);
         transitioningRef.current = false;
-      }, 1050);
+      }, 1200);
     }
-  }, [envelopeOpened, playChime]);
+  }, [createSparkles, envelopeOpened, playChime]);
 
   const createConfetti = () => {
     const container = invitationRef.current;
@@ -403,6 +429,8 @@ export default function Home() {
         <div className="divider" />
         <p className="final-note">With love, Rohit &amp; Jaya</p>
       </section>
+
+      <div className="card-shade" ref={cardShadeRef} aria-hidden="true" />
     </main>
   );
 }

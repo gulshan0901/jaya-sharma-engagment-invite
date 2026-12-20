@@ -149,13 +149,110 @@ a:focus-visible {
   z-index: 3;
   opacity: 1;
   visibility: visible;
+  overflow: hidden;
   background:
     radial-gradient(ellipse at 50% 20%, #174c3c 0%, transparent 55%),
     linear-gradient(145deg, #061a19, #081421 70%);
   border-right: 1px solid rgba(217, 183, 108, 0.4);
   box-shadow: 14px 0 50px rgba(0, 0, 0, 0.55);
   transform: perspective(1500px) rotateY(-104deg);
-  transition: transform 1s cubic-bezier(0.65, 0, 0.3, 1), box-shadow 1s ease;
+  transition: transform 1.15s cubic-bezier(0.6, 0, 0.25, 1), box-shadow 1.15s ease;
+}
+
+.slide.leaving::before {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(217, 183, 108, 0.5);
+  outline: 1px solid rgba(217, 183, 108, 0.18);
+  outline-offset: 5px;
+  content: "";
+  pointer-events: none;
+}
+
+.slide.leaving::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 236, 176, 0.28) 48%, transparent 66%);
+  background-position: 130% 0;
+  background-size: 250% 100%;
+  animation: glint 1.15s ease-out forwards;
+  content: "";
+  pointer-events: none;
+}
+
+.card-shade {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.25) 55%, transparent 90%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-shade::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: linear-gradient(180deg, transparent, var(--gold-light), transparent);
+  box-shadow: 0 0 22px 4px rgba(217, 183, 108, 0.7);
+  content: "";
+}
+
+.card-shade.play {
+  animation: shadeFade 1.2s ease-out forwards;
+}
+
+.spark {
+  position: absolute;
+  left: 0;
+  z-index: 4;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 8px 2px rgba(244, 223, 157, 0.8);
+  opacity: 0;
+  pointer-events: none;
+  animation: sparkFly ease-out forwards;
+}
+
+.slide.active > :not(.tap):not(.big-moment):not(.photo-frame):not(.envelope) {
+  animation: riseIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.45s + var(--i, 0) * 0.09s);
+}
+
+.slide.active > :nth-child(1) {
+  --i: 0;
+}
+
+.slide.active > :nth-child(2) {
+  --i: 1;
+}
+
+.slide.active > :nth-child(3) {
+  --i: 2;
+}
+
+.slide.active > :nth-child(4) {
+  --i: 3;
+}
+
+.slide.active > :nth-child(5) {
+  --i: 4;
+}
+
+.slide.active > :nth-child(6) {
+  --i: 5;
+}
+
+.slide.active > :nth-child(7) {
+  --i: 6;
+}
+
+.slide.active > :nth-child(8) {
+  --i: 7;
 }
 
 .eyebrow {
@@ -561,6 +658,43 @@ button.action {
   opacity: 0;
   pointer-events: none;
   animation: confettiFall linear forwards;
+}
+
+@keyframes glint {
+  to {
+    background-position: -30% 0;
+  }
+}
+
+@keyframes shadeFade {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sparkFly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.2);
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes confettiFall {
