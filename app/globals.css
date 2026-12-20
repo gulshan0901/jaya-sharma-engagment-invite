@@ -291,7 +291,7 @@ a:focus-visible {
 .eyebrow {
   margin-bottom: 22px;
   color: var(--gold);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 4px;
   text-transform: uppercase;
 }
@@ -331,7 +331,7 @@ h2 {
 .subtitle {
   max-width: 270px;
   color: rgba(245, 234, 213, 0.7);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.9;
   letter-spacing: 1.5px;
 }
@@ -342,7 +342,7 @@ h2 {
   bottom: 27px;
   left: 0;
   color: rgba(244, 223, 157, 0.65);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 2px;
   text-transform: uppercase;
   animation: tapPulse 2s infinite;
@@ -543,7 +543,7 @@ h2 {
 
 .vibe {
   color: rgba(245, 234, 213, 0.65);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 2;
   letter-spacing: 2px;
 }
@@ -551,8 +551,8 @@ h2 {
 .celebration {
   margin-bottom: 26px;
   color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 5px;
+  font-size: 12px;
+  letter-spacing: 3px;
 }
 
 .big-moment {
@@ -595,7 +595,7 @@ h2 {
 .detail-label {
   margin-bottom: 8px;
   color: var(--gold);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 3px;
   text-transform: uppercase;
 }
@@ -608,7 +608,7 @@ h2 {
 .detail-sub {
   margin-top: 6px;
   color: rgba(245, 234, 213, 0.6);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .action {
@@ -617,12 +617,14 @@ h2 {
   justify-content: center;
   gap: 8px;
   margin-top: 22px;
-  padding: 13px 22px;
+  min-height: 46px;
+  padding: 14px 22px;
   border: 1px solid var(--gold);
   border-radius: 50px;
   color: var(--gold-light);
   background: rgba(217, 183, 108, 0.08);
-  font-size: 10px;
+  font-size: 12px;
+  line-height: 1.35;
   letter-spacing: 1px;
   text-decoration: none;
   transition: 0.3s;
@@ -688,7 +690,7 @@ button.action {
   display: block;
   margin-top: 5px;
   color: rgba(245, 234, 213, 0.5);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 2px;
 }
 
