@@ -3,6 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const venueAddress = "Gorkhpur Banquet Hall, Gorakhpur, Uttar Pradesh";
+const rsvpMessage = [
+  "Congratulations, Rohit & Jaya! ❤️",
+  "",
+  "Thank you for the invitation. I’m happy to confirm that I’ll be attending your engagement ceremony on 17th January 2027.",
+  "",
+  "Best wishes to both of you! 💐",
+].join("\n");
 const slideCount = 5;
 
 type Countdown = {
@@ -337,8 +344,14 @@ export default function Home() {
         </div>
         <h2 className="gold">Two paths.<br />One destiny.</h2>
         <div className="divider" />
-        <p className="subtitle">Tap to break the seal<br />and discover our next chapter.</p>
-        <div className="tap">Tap to open</div>
+        <p className="subtitle">
+          {envelopeOpened ? (
+            <>The seal is broken<br />your story is unfolding.</>
+          ) : (
+            <>Tap to break the seal<br />and discover our next chapter.</>
+          )}
+        </p>
+        <div className="tap">{envelopeOpened ? "Opening your invitation" : "Tap to open"}</div>
       </section>
 
       <section className={`slide${current === 1 ? " active" : ""}${leaving === 1 ? " leaving" : ""}`} aria-hidden={current !== 1}>
@@ -420,7 +433,7 @@ export default function Home() {
         <p className="subtitle presence-note">Your presence will make<br />our special day even more magical.</p>
         <a
           className="action primary"
-          href="https://wa.me/?text=Congratulations%20Rohit%20%26%20Jaya!%20%F0%9F%8E%89%0A%0AI%20will%20be%20joining%20your%20engagement%20celebration%20on%20Sunday%2C%2017%20January%202027.%0A%0AName%3A%20%0ANumber%20of%20guests%3A%20"
+          href={`https://wa.me/918340172949?text=${encodeURIComponent(rsvpMessage)}`}
           target="_blank"
           rel="noopener noreferrer"
         >
