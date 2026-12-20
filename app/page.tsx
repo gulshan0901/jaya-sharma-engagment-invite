@@ -12,6 +12,14 @@ const rsvpMessage = [
 ].join("\n");
 const invitationUrl = "https://rohit-jaya-engagement-invite.vercel.app/";
 const slideCount = 6;
+const slideNames = [
+  "Invitation cover",
+  "Rohit and Jaya",
+  "Engagement announcement",
+  "Date and venue",
+  "Countdown",
+  "Thank you",
+];
 
 type TransitionDirection = "next" | "previous";
 type ShareStatus = "idle" | "shared" | "copied" | "error";
@@ -425,6 +433,9 @@ export default function Home() {
       onPointerUp={onPointerUp}
       onPointerCancel={() => { pointerStartRef.current = null; }}
     >
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        Screen {current + 1} of {slideCount}: {slideNames[current]}
+      </p>
       <canvas id="particles" aria-hidden="true" />
       <div className="progress" role="group" aria-label={`Invitation progress: screen ${current + 1} of ${slideCount}`}>
         {Array.from({ length: slideCount }, (_, index) => (
@@ -458,7 +469,7 @@ export default function Home() {
         ↺
       </button>
 
-      <section className={slideClassName(0)} aria-hidden={current !== 0}>
+      <section className={slideClassName(0)} aria-hidden={current !== 0} inert={current !== 0}>
         <div className="eyebrow">A little story written in the stars</div>
         <div className={`envelope${envelopeOpened ? " open" : ""}`}>
           <div className="env-back" />
@@ -479,7 +490,7 @@ export default function Home() {
         <div className="tap">{envelopeOpened ? "Opening your invitation" : "Tap to open"}</div>
       </section>
 
-      <section className={slideClassName(1)} aria-hidden={current !== 1}>
+      <section className={slideClassName(1)} aria-hidden={current !== 1} inert={current !== 1}>
         <div className="eyebrow">Written in the stars</div>
         <div className="photo-frame"><div className="photo" role="img" aria-label="Rohit and Jaya" /></div>
         <div className="names">
@@ -495,7 +506,7 @@ export default function Home() {
         <div className="tap">Tap to continue</div>
       </section>
 
-      <section className={slideClassName(2)} aria-hidden={current !== 2}>
+      <section className={slideClassName(2)} aria-hidden={current !== 2} inert={current !== 2}>
         <div className="celebration">A NEW CHAPTER BEGINS</div>
         <h1 className="big-moment gold">We&apos;re<br />Getting<br />Engaged!</h1>
         <div className="divider" />
@@ -504,7 +515,7 @@ export default function Home() {
         <div className="tap">Tap to continue</div>
       </section>
 
-      <section className={slideClassName(3)} aria-hidden={current !== 3}>
+      <section className={slideClassName(3)} aria-hidden={current !== 3} inert={current !== 3}>
         <div className="eyebrow">Save the date</div>
         <h2 className="gold">The Big Day</h2>
         <div className="details">
@@ -540,7 +551,7 @@ export default function Home() {
         <div className="tap">Tap to continue</div>
       </section>
 
-      <section className={slideClassName(4)} aria-hidden={current !== 4}>
+      <section className={slideClassName(4)} aria-hidden={current !== 4} inert={current !== 4}>
         <div className="eyebrow">The countdown to forever</div>
         <h2 className="gold">Until we say<br />“Yes!”</h2>
         <p className="subtitle date-subtitle">17 January 2027</p>
@@ -557,7 +568,7 @@ export default function Home() {
         <p className="subtitle presence-note">Your presence will make<br />our special day even more magical.</p>
       </section>
 
-      <section className={slideClassName(5)} aria-hidden={current !== 5}>
+      <section className={slideClassName(5)} aria-hidden={current !== 5} inert={current !== 5}>
         <div className="eyebrow">With gratitude</div>
         <h2 className="gold">Thank you for being<br />part of our story.</h2>
         <div className="divider" />

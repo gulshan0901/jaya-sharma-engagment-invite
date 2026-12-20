@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Rohit & Jaya | Engagement Invitation",
   description: "Join Rohit and Jaya to celebrate their engagement on 17 January 2027.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     siteName: "Rohit & Jaya",
