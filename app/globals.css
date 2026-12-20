@@ -159,6 +159,10 @@ a:focus-visible {
   transition: transform 1.15s cubic-bezier(0.6, 0, 0.25, 1), box-shadow 1.15s ease;
 }
 
+.slide.departed {
+  transition: none;
+}
+
 .slide.leaving::before {
   position: absolute;
   inset: 12px;
@@ -441,8 +445,8 @@ h2 {
   left: 50%;
   z-index: 6;
   display: grid;
-  width: 53px;
-  height: 53px;
+  width: 64px;
+  height: 64px;
   place-items: center;
   border: 2px solid var(--gold);
   border-radius: 50%;
@@ -450,7 +454,10 @@ h2 {
   background: radial-gradient(circle, #a8496b, #702a42);
   box-shadow: 0 0 20px rgba(185, 92, 135, 0.4);
   font-family: "Playfair Display", serif;
-  font-size: 21px;
+  font-size: 17px;
+  letter-spacing: 0.3px;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   transform: translate(-50%, -50%);
   transition: 0.5s;
 }

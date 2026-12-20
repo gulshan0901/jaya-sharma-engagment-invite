@@ -36,6 +36,7 @@ function getCountdown(): Countdown | null {
 export default function Home() {
   const [current, setCurrent] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
+  const [departed, setDeparted] = useState<number | null>(null);
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -113,6 +114,7 @@ export default function Home() {
       transitioningRef.current = true;
       const outgoing = currentRef.current;
       setLeaving(outgoing);
+      setDeparted(null);
       currentRef.current += 1;
       setCurrent(currentRef.current);
       const shade = cardShadeRef.current;
@@ -127,6 +129,7 @@ export default function Home() {
       if (currentRef.current === 2) createConfetti();
 
       window.setTimeout(() => {
+        setDeparted(outgoing);
         setLeaving(null);
         transitioningRef.current = false;
       }, 1200);
@@ -157,6 +160,7 @@ export default function Home() {
     transitioningRef.current = false;
     setCurrent(0);
     setLeaving(null);
+    setDeparted(null);
     setEnvelopeOpened(false);
   };
 
@@ -333,7 +337,7 @@ export default function Home() {
         ↺
       </button>
 
-      <section className={`slide${current === 0 ? " active" : ""}${leaving === 0 ? " leaving" : ""}`} aria-hidden={current !== 0}>
+      <section className={`slide${current === 0 ? " active" : ""}${leaving === 0 ? " leaving" : ""}${departed === 0 ? " departed" : ""}`} aria-hidden={current !== 0}>
         <div className="eyebrow">A little story written in the stars</div>
         <div className={`envelope${envelopeOpened ? " open" : ""}`}>
           <div className="env-back" />
@@ -354,7 +358,7 @@ export default function Home() {
         <div className="tap">{envelopeOpened ? "Opening your invitation" : "Tap to open"}</div>
       </section>
 
-      <section className={`slide${current === 1 ? " active" : ""}${leaving === 1 ? " leaving" : ""}`} aria-hidden={current !== 1}>
+      <section className={`slide${current === 1 ? " active" : ""}${leaving === 1 ? " leaving" : ""}${departed === 1 ? " departed" : ""}`} aria-hidden={current !== 1}>
         <div className="eyebrow">Written in the stars</div>
         <div className="photo-frame"><div className="photo" role="img" aria-label="Rohit and Jaya" /></div>
         <div className="names">
@@ -370,7 +374,7 @@ export default function Home() {
         <div className="tap">Tap to continue</div>
       </section>
 
-      <section className={`slide${current === 2 ? " active" : ""}${leaving === 2 ? " leaving" : ""}`} aria-hidden={current !== 2}>
+      <section className={`slide${current === 2 ? " active" : ""}${leaving === 2 ? " leaving" : ""}${departed === 2 ? " departed" : ""}`} aria-hidden={current !== 2}>
         <div className="celebration">A NEW CHAPTER BEGINS</div>
         <h1 className="big-moment gold">We&apos;re<br />Getting<br />Engaged!</h1>
         <div className="divider" />
@@ -379,7 +383,7 @@ export default function Home() {
         <div className="tap">Tap to continue</div>
       </section>
 
-      <section className={`slide${current === 3 ? " active" : ""}${leaving === 3 ? " leaving" : ""}`} aria-hidden={current !== 3}>
+      <section className={`slide${current === 3 ? " active" : ""}${leaving === 3 ? " leaving" : ""}${departed === 3 ? " departed" : ""}`} aria-hidden={current !== 3}>
         <div className="eyebrow">Save the date</div>
         <h2 className="gold">The Big Day</h2>
         <div className="details">
@@ -415,7 +419,7 @@ export default function Home() {
         <div className="tap">Tap to continue</div>
       </section>
 
-      <section className={`slide${current === 4 ? " active" : ""}${leaving === 4 ? " leaving" : ""}`} aria-hidden={current !== 4}>
+      <section className={`slide${current === 4 ? " active" : ""}${leaving === 4 ? " leaving" : ""}${departed === 4 ? " departed" : ""}`} aria-hidden={current !== 4}>
         <div className="eyebrow">The countdown to forever</div>
         <h2 className="gold">Until we say<br />“Yes!”</h2>
         <p className="subtitle date-subtitle">17 January 2027</p>
